@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: rename to your shop -->
+  <title>ROCKCOLD-ICECREAM©</title>
+  <link rel="stylesheet" href="styles.css">
+  <STYLE>
+   
+  </STYLE>
+</head>
+<body>
+  <!-- ITE 270 · Module 5 · Bakery Motion Lab starter
+       The layout and content are done. Your job is the MOTION.
+       Work through STEP 0 to STEP 10 in the lesson. Each step has a matching
+       "STEP" comment in styles.css or script.js. Press M to open the Motion X-ray. -->
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="#top">ROCKCOLD©</a>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">How we make it</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <!-- STEP 9: this button pauses every looping animation -->
+      <button class="pill" id="pauseBtn" type="button" aria-pressed="false">Pause motion</button>
+      <button class="cart" id="cart" type="button" aria-label="Your order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 8l3-4h12l3 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="count" id="count" hidden>0</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">ROCKCOLD- ICE CREAM CURATIONS · Fresh from 9 a.m.-11 p.m. </p>
+        <!-- STEP 3: each word is a .w with its own --i number for the stagger -->
+        <h1><span class="w" style="--i:0">Curated.</span> <span class="w" style="--i:1">Cold.</span> <span class="w" style="--i:2">Culture</span> <span class="w accent" style="--i:3">Daily.</span></h1>
+        <p class="lede">ROCKCOLD-ICECREAM.CO is a Family-owned and started Ice-Cream parlor our love for the arts & music is blended here at ROCKCOLD,<br> 
+        Offering a curated experince of food, culture, and music from local & hit artist, and a montthy live performace we make the a ROCKCOLD CULTURE COOL!</p>
+        <div class="ctas">
+          <a class="btn" href="#menu">See the menu</a>
+          <a class="link" href="#story">FEEL THE REMIX! <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <!-- STEP 4: animate at least two parts of this illustration.
+           Ready-made hooks: .steam (3 puffs), .awning, .sign.
+           Add your own shapes and classes too. -->
+      <svg class="shop" viewBox="0 0 600 380" role="group" aria-labelledby="shopTitle">
+        <title id="shopTitle">ROCKCOLD-ICECREAM.CO </title>
+        <defs>
+          <pattern id="stripes" width="60" height="10" patternUnits="userSpaceOnUse">
+            <rect width="30" height="10" fill="#4B4E6D"/><rect x="30" width="30" height="10" fill="#FFFFFF"/>
+          </pattern>
+          <clipPath id="cafe-window-clip"><rect x="103" y="243" width="154" height="94" rx="7"/></clipPath>
+        </defs>
+        <rect x="410" y="20" width="40" height="70" fill="#222222"/>
+        <g class="chimney-smoke" fill="none" stroke="#FAF9F6" stroke-linecap="round" aria-hidden="true">
+          <path d="M430 19 C418 14 441 12 431 6 C425 3 430 4 437 4" stroke-width="7"/>
+          <path d="M443 13 C450 9 445 5 451 2" stroke-width="3" opacity=".65"/>
+        </g>
+        <rect x="70" y="80" width="460" height="280" rx="16" fill="#84DCC6"/>
+        <rect x="56" y="70" width="488" height="24" rx="10" fill="#FAF9F6"/>
+        <g class="sign">
+          <rect x="111" y="104" width="380" height="54" rx="27" fill="#FFFFFF"/>
+          <text x="300" y="139" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="#4B4E6D">ROCKCOLD-ICECREAM©</text>
+        </g>
+        <g class="awning">
+          <rect x="90" y="172" width="420" height="40" fill="url(#stripes)"/>
+          <path fill="url(#stripes)" d="M90 210a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0a15 15 0 0 0 30 0Z"/>
+        </g>
+        <rect x="100" y="240" width="160" height="100" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="5"/>
+        <!-- Left window: distant cafe seating and two customers in profile. -->
+        <g class="cafe-seating" clip-path="url(#cafe-window-clip)" aria-hidden="true">
+          <rect x="103" y="243" width="154" height="94" fill="#FAF9F6"/>
+          <path d="M103 290H257V337H103Z" fill="#e4e8eb"/>
+          <path d="M180 290L112 337M180 290L248 337M103 314H257" fill="none" stroke="#95A3B3" stroke-width=".8" opacity=".45"/>
+          <!-- Smaller, lighter furniture sits farther back in the room. -->
+          <g fill="#95A3B3" stroke="#95A3B3" stroke-linecap="round" stroke-width="1.5" opacity=".75">
+            <g transform="translate(127 276)">
+              <path d="M-12 -5V8H-5M-11 8V17M-5 8V17M12 -5V8H5M11 8V17M5 8V17" fill="none"/>
+              <ellipse rx="10" ry="3"/><path d="M0 2V15M-5 15H5" fill="none"/>
+            </g>
+            <g transform="translate(231 276)">
+              <path d="M-12 -5V8H-5M-11 8V17M-5 8V17M12 -5V8H5M11 8V17M5 8V17" fill="none"/>
+              <ellipse rx="10" ry="3"/><path d="M0 2V15M-5 15H5" fill="none"/>
+            </g>
+          </g>
+          <g fill="#222222" stroke="#222222" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Chairs, side-on. -->
+            <path d="M139 299L141 320H159M143 320L141 333M157 320L159 333M221 299L219 320H201M217 320L219 333M203 320L201 333" fill="none" stroke-width="2.4"/>
+            <!-- Woman: right-facing profile, ponytail, seated torso and legs. -->
+            <g class="customer-woman" stroke="none">
+              <path d="M150 276Q141 273 139 281Q137 288 132 290Q143 293 147 283Z"/>
+              <path d="M149 274Q155 269 161 274Q164 277 164 282L168 286L164 288L164 292Q161 295 157 293L157 298H149L151 291Q145 287 146 280Z"/>
+              <path d="M149 295Q155 292 160 298L163 310L174 315Q177 317 174 321L163 321L159 331H151L154 319L145 316Q141 307 149 295Z"/>
+              <path d="M155 300L164 307L175 302" fill="none" stroke="#222222" stroke-width="4"/>
+              <path d="M151 331H160L162 334H149Z"/>
+            </g>
+            <!-- Man: left-facing profile, seated, arm resting toward the table. -->
+            <g class="customer-man" stroke="none">
+              <path d="M211 273Q204 269 198 274L196 281L192 286L196 288L196 292Q199 295 203 293L203 298H211L209 291Q216 286 215 279Z"/>
+              <path d="M211 295Q205 292 200 298L197 310L186 315Q183 317 186 321L197 321L201 331H209L206 319L215 316Q219 307 211 295Z"/>
+              <path d="M205 300L196 307L185 302" fill="none" stroke="#222222" stroke-width="4"/>
+              <path d="M201 331H209L211 334H198Z"/>
+            </g>
+            <!-- Shared table, with two little dessert cups. -->
+            <path d="M180 307V331M172 332H188" fill="none" stroke-width="2.5"/>
+            <ellipse cx="180" cy="305" rx="20" ry="3.4" fill="#4B4E6D" stroke="none"/>
+            <path d="M169 298H176L175 304H170Z M184 298H191L190 304H185Z" stroke="none"/>
+          </g>
+        </g>
+        <rect x="100" y="240" width="160" height="100" rx="10" fill="none" stroke="#222222" stroke-width="5"/>
+        <!-- Interactive entrance: fixed hit area, hinged door and cold interior. -->
+        <g id="store-door" class="store-door" tabindex="0" role="button" aria-label="Open the cold shop entrance" aria-expanded="false">
+          <rect x="270" y="236" width="80" height="124" rx="8" fill="#222222" stroke="#222222" stroke-width="5"/>
+          <rect x="274" y="240" width="72" height="116" rx="5" fill="#95A3B3"/>
+          <path d="M280 350L295 280H325L340 350Z" fill="#FAF9F6" opacity=".65"/>
+          <g class="door-symbols" aria-hidden="true" pointer-events="none">
+            <g transform="translate(310 290)"><g class="door-particle" style="--dx:35px;--dy:-42px;--delay:0s" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"><path d="M-7 0H7M0 -7V7M-5 -5L5 5M-5 5L5 -5"/><path d="M-7 -2L-5 0L-7 2M7 -2L5 0L7 2M-2 -7L0 -5L2 -7M-2 7L0 5L2 7" fill="none"/></g></g>
+            <g transform="translate(320 310)"><text class="door-particle" style="--dx:45px;--dy:-58px;--delay:.6s" fill="#84DCC6" stroke="#222222" stroke-width=".4" font-size="20">♫</text></g>
+            <g transform="translate(305 310)"><g class="door-particle" style="--dx:-30px;--dy:-48px;--delay:1.2s" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"><path d="M-6 0H6M0 -6V6M-4 -4L4 4M-4 4L4 -4"/></g></g>
+            <g transform="translate(320 325)"><text class="door-particle" style="--dx:18px;--dy:-70px;--delay:1.8s" fill="#FAF9F6" stroke="#222222" stroke-width=".4" font-size="18">♪</text></g>
+          </g>
+          <g class="door-leaf" pointer-events="none">
+            <rect x="273" y="239" width="74" height="118" rx="5" fill="#4B4E6D" stroke="#222222" stroke-width="3"/>
+            <circle cx="336" cy="300" r="5" fill="#84DCC6"/>
+          </g>
+          <g class="door-gust" aria-hidden="true" pointer-events="none" fill="none" stroke-linecap="round">
+            <path d="M306 307Q340 286 372 300T431 289Q443 279 431 276" stroke="#FAF9F6" stroke-width="3"/>
+            <path d="M303 320Q346 305 377 320T445 310" stroke="#84DCC6" stroke-width="3"/>
+            <path d="M310 333Q344 325 369 337T416 330" stroke="#FAF9F6" stroke-width="2"/>
+          </g>
+          <rect class="door-hit" x="268" y="234" width="84" height="126" rx="8" fill="transparent" stroke="transparent"/>
+        </g>
+        <rect x="370" y="240" width="140" height="100" rx="10" fill="#FFFFFF" stroke="#222222" stroke-width="5"/>
+        <!-- Right display window: hanging sign, counter and playing turntable. -->
+        <g class="window-display" aria-hidden="true">
+          <g class="open-sign">
+            <path d="M461 243V252 M495 243V252" stroke="#4B4E6D" stroke-width="1.5"/>
+            <rect x="455" y="252" width="46" height="19" rx="5" fill="#222222" stroke="#84DCC6" stroke-width="2"/>
+            <text x="478" y="265" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" fill="#84DCC6">OPEN</text>
+          </g>
+          <rect x="380" y="319" width="120" height="18" rx="2" fill="#95A3B3"/>
+          <rect x="377" y="317" width="126" height="5" rx="2" fill="#4B4E6D"/>
+          <g class="turntable">
+            <rect x="393" y="295" width="72" height="22" rx="4" fill="#4B4E6D" stroke="#222222" stroke-width="1.5"/>
+            <path d="M396 300H462" stroke="#95A3B3" stroke-width="1"/>
+            <!-- The outer group tilts the platter; only the inner disc rotates. -->
+            <g transform="translate(417 300) scale(1 .48)">
+              <g class="store-record">
+                <circle r="17" fill="#222222" stroke="#95A3B3" stroke-width="1"/>
+                <circle r="13" fill="none" stroke="#95A3B3" stroke-width=".7"/>
+                <circle r="10" fill="none" stroke="#95A3B3" stroke-width=".6"/>
+                <circle r="6" fill="#84DCC6"/>
+                <circle r="1.5" fill="#222222"/>
+                <path d="M-12 -5Q-9 -12 -3 -13" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+            <circle cx="453" cy="297" r="3.5" fill="#95A3B3" stroke="#222222"/>
+            <path d="M453 297L448 304L431 302" stroke="#FAF9F6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="428" y="300" width="6" height="3" rx="1" fill="#95A3B3"/>
+            <circle cx="457" cy="312" r="2" fill="#84DCC6"/>
+          </g>
+          <g fill="#4B4E6D" font-family="Arial,sans-serif" font-weight="bold">
+            <text class="store-note" x="399" y="286" font-size="15" style="--note-delay:0s">♪</text>
+            <text class="store-note" x="421" y="289" font-size="17" style="--note-delay:.9s">♫</text>
+            <text class="store-note" x="442" y="288" font-size="13" style="--note-delay:1.8s">♪</text>
+          </g>
+        </g>
+        <rect x="0" y="358" width="600" height="22" fill="#95A3B3"/>
+        <!-- Acoustic guitar on a freestanding stand, outside the left wall. -->
+        <g class="guitar" transform="translate(35 252)" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="0" cy="108" rx="25" ry="4" fill="#222222" opacity=".16"/>
+          <path d="M0 58V101M0 94L-21 108M0 94L21 108" fill="none" stroke="#222222" stroke-width="4"/>
+          <path d="M-4 48V13H4V48" fill="#75452e" stroke="#222222" stroke-width="1.8"/>
+          <rect x="-6" y="1" width="12" height="15" rx="2" fill="#b77b49" stroke="#222222" stroke-width="1.8"/>
+          <path d="M-6 5h-3M-6 10h-3M6 5h3M6 10h3" stroke="#222222" stroke-width="2"/>
+          <path d="M0 42C-13 37 -20 45 -15 57C-11 65 -24 69 -23 83C-22 96 -11 101 0 101C11 101 22 96 23 83C24 69 11 65 15 57C20 45 13 37 0 42Z" fill="#d99a50" stroke="#222222" stroke-width="2.2"/>
+          <circle cx="0" cy="65" r="7" fill="#222222" stroke="#faf9f6" stroke-width="1.5"/>
+          <rect x="-9" y="84" width="18" height="5" rx="1" fill="#75452e"/>
+          <path d="M-2 13V86M0 13V86M2 13V86" stroke="#faf9f6" stroke-width=".65"/>
+          <path d="M-19 87v8l7 2M19 87v8l-7 2" fill="none" stroke="#222222" stroke-width="3"/>
+        </g>
+      </svg>
+    </header>
+
+    <!-- ===== MENU ===== -->
+    <section class="band" id="menu" aria-labelledby="menuTitle">
+      <div class="wrap">
+        <h2 id="menuTitle">The Scoop Sessions</h2>
+        <p class="lede">Sweet tracks, from classic cones to freshly baked favorites.</p>
+        <!-- STEP 2: cards lift on hover and focus. STEP 5: cards reveal on scroll (.reveal + --i). -->
+        <div class="menu-filters" role="group" aria-label="Menu categories">
+          <button type="button" class="menu-filter" data-filter="cold" aria-pressed="true">Cold-Treats</button>
+          <button type="button" class="menu-filter" data-filter="food" aria-pressed="false">Foodie-Fillers</button>
+        </div>
+        <div class="grid" id="menu-grid">
+          <article class="card reveal" data-category="cold" style="--i:0" data-name="Vanilla Vinyl">
+            <div class="art"><img src="imgs/Retro Ice Cream Vinyl Sticker-1.png" alt="Classic vanilla soft serve in a waffle cone" loading="lazy"></div>
+            <h3>Vanilla Vinyl</h3><p>Classic vanilla soft serve in a waffle cone.</p>
+            <div class="row"><span class="price">$4.50</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="cold" style="--i:1" data-name="Mint Melody">
+            <div class="art"><img src="imgs/Retro Mint Ice Cream Vinyl Pop Art.png" alt="Cool mint ice cream with chocolate chips" loading="lazy"></div>
+            <h3>Mint Melody</h3><p>Cool mint ice cream with chocolate chips.</p>
+            <div class="row"><span class="price">$4.75</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="cold" style="--i:2" data-name="The Remix">
+            <div class="art"><img src="imgs/Retro Musical Ice Cream Twist-5.png" alt="Vanilla and chocolate swirl with a cherry" loading="lazy"></div>
+            <h3>The Remix</h3><p>Vanilla and chocolate swirl with a cherry.</p>
+            <div class="row"><span class="price">$5.00</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="cold" style="--i:0" data-name="Hot Fudge Frequency">
+            <div class="art"><img src="imgs/Retro Chocolate Sundae with Music Notes-4.png" alt="Vanilla scoops with hot fudge and whipped cream" loading="lazy"></div>
+            <h3>Hot Fudge Frequency</h3><p>Vanilla scoops with hot fudge and whipped cream.</p>
+            <div class="row"><span class="price">$6.50</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="cold" style="--i:1" data-name="The Triple Track">
+            <div class="art"><img src="imgs/Retro Musical Banana Split.png" alt="Vanilla, chocolate and strawberry banana split" loading="lazy"></div>
+            <h3>The Triple Track</h3><p>Vanilla, chocolate and strawberry banana split.</p>
+            <div class="row"><span class="price">$8.50</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="cold" style="--i:2" data-name="Strawberry Stereo">
+            <div class="art"><img src="imgs/Retro Strawberry Shake and Vinyl Tunes-3.png" alt="Strawberry milkshake with whipped cream" loading="lazy"></div>
+            <h3>Strawberry Stereo</h3><p>Strawberry milkshake with whipped cream.</p>
+            <div class="row"><span class="price">$6.25</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="food" style="--i:0" data-name="Chocolate Chip Chorus" hidden>
+            <div class="art"><img src="imgs/cookie.jpg" data-cart-png="imgs/cookie-cart.png" alt="Retro chocolate chip cookie with musical notes" loading="lazy"></div>
+            <h3>Chocolate Chip Chorus</h3><p>A classic baked cookie loaded with chocolate chips, with a golden exterior and soft center.</p>
+            <div class="row"><span class="price">$3.50</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+          <article class="card reveal" data-category="food" style="--i:1" data-name="Beethoven's Brownie" hidden>
+            <div class="art"><img src="imgs/brownie.jpg" data-cart-png="imgs/brownie-cart.png" alt="Retro chocolate brownie with musical notes" loading="lazy"></div>
+            <h3>Beethoven's Brownie</h3><p>A rich, freshly baked triple-chocolate brownie with a soft, fudgy center.</p>
+            <div class="row"><span class="price">$4.50</span><button class="btn small add" type="button">Add to order</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: scroll-driven ice cream assembly -->
+    <section class="band tint" id="story" aria-labelledby="storyTitle">
+      <div class="wrap"><h2 id="storyTitle">How we make it <BR> 
+       &nbsp;  &nbsp;  &nbsp;  &nbsp;  &nbsp; <H3 CLASS="H3">THE REMIX-A SIGNATURE RC TREAT!</H3>
+      </h2>
+        <div class="story">
+          <div class="stage ice-stage" id="stage" data-step="cone" data-level="0" aria-hidden="true">
+            <svg viewBox="0 0 300 300">
+              <defs><pattern id="waffle" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="15" height="15" fill="#dca45f"/><path d="M0 0H15V15" fill="none" stroke="#a66b36" stroke-width="2"/></pattern></defs>
+              <ellipse cx="150" cy="278" rx="45" ry="7" fill="#e9d9ca"/>
+              <path d="M99 170H201L150 274Z" fill="url(#waffle)" stroke="#a66b36" stroke-width="3" stroke-linejoin="round"/>
+              <g class="vanilla-drop"><path d="M99 175Q72 159 100 141Q82 123 114 108Q98 91 130 77Q153 63 143 44Q178 58 168 81Q200 95 182 112Q218 133 197 147Q224 163 201 175Z" fill="#fff5d9" stroke="#d5bd99" stroke-width="2"/>
+              <g class="chocolate-swirl" fill="#80503b"><path d="M143 44Q178 58 168 81Q152 92 114 108Q98 91 130 77Q153 63 143 44Z"/><path d="M182 112Q218 133 197 147Q157 161 100 141Q82 123 114 108Q145 128 182 112Z"/><path d="M197 147Q224 163 201 175H99Q86 168 87 158Q145 181 197 147Z"/></g></g>
+              <g class="cherry-drop"><path d="M150 44Q143 19 167 19" fill="none" stroke="#55733e" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="44" r="14" fill="#c92d48"/><circle cx="145" cy="39" r="4" fill="#ff9ba8"/></g>
+              <g class="music-notes" fill="#4B4E6D" font-size="29" font-weight="bold"><text class="ice-note" style="--d:0s" x="42" y="100">♪</text><text class="ice-note" style="--d:.6s" x="226" y="78">♫</text><text class="ice-note" style="--d:1.2s" x="230" y="175">♪</text><text class="ice-note" style="--d:1.8s" x="40" y="205">♫</text></g>
+            </svg><p class="stage-label" id="stageLabel">The cone</p>
+          </div>
+          <div class="steps">
+            <article class="step" data-step="cone"><h3>1. The cone</h3><p>Every sweet creation starts with a crisp waffle cone.</p></article>
+            <article class="step" data-step="vanilla"><h3>2. Vanilla drop</h3><p>A creamy vanilla swirl drops into place.</p></article>
+            <article class="step" data-step="chocolate"><h3>3. Chocolate swirl</h3><p>Rich chocolate ribbons blend with the vanilla.</p></article>
+            <article class="step" data-step="cherry"><h3>4. Cherry on top</h3><p>A cherry lands to complete the perfect swirl.</p></article>
+            <article class="step" data-step="music"><h3>5. Sweet melodies</h3><p>Our finished creation comes alive with music.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VISIT ===== -->
+    <section class="band" id="visit" aria-labelledby="visitTitle">
+      <div class="wrap">
+        <h2 id="visitTitle">SPEAK YOUR VOICE! COME SAY HI!</h2>
+        <p class="lede">999 Instrumental Lane  <br> &nbsp;544-444-1111 · Open Everyday  <br> MONDAY-SATURDAY - 9 a.m. to 11 p.m.
+          <br> SUNDAY - 7 a.m. to 9 p.m. </p>
+           
+       
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap"><p>ROCKCOLD ICE-CREAM. is a class project/portfolio piece for NOVA ITE 270.-ADNCD MULITMEDIA</p></div></footer>
+
+  <!-- STEP 7: announce what happened, for screen readers and everyone else -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <!-- Motion X-ray: press M. Remove this line before you publish if you like. -->
+  <script src="motion-xray.js"></script>
+</body>
+</html>
